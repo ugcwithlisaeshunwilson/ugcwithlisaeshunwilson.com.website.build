@@ -8,6 +8,60 @@
   --black:#000;
   --white:#fff;
   --taupe:#e3ddd6;
+
+  /* ===== Intro video sizing (2026-12-31 re-size) =====
+     Target: 50% of the original (main-branch) rendered width — 340px phone,
+     364px laptop — same aspect ratio. No minimum floor. Adjust freely. */
+  --hero-video-w-mobile: 170px;
+  --hero-video-w-desktop: 182px;
+
+  /* ===== Library video card sizing (2026-12-31 re-size) =====
+     The first 50%-of-50% pass made these unreadably small; this sets the
+     ACTIVE card to ~110px (phone) / ~135px (laptop). Inactive neighbors are
+     slightly smaller via the existing scale(0.85) on .ugc-slide. */
+  --lib-card-w-mobile: 110px;
+  --lib-card-w-desktop: 135px;
+  --lib-phone-radius: 9px;
+  --lib-phone-ring: 2.5px;          /* black phone border — aim 2–3px */
+  --lib-phone-ring-glow: 3px;       /* thin outer rim beyond the border */
+  --lib-island-top: 6px;            /* notch position, scaled to match */
+  --lib-island-h: 9px;              /* notch height, scaled to match */
+  --lib-track-gap: 10px;
+  --lib-track-pad: 6px 8px 15px;
+  --lib-arrow-gutter: 46px;         /* mobile: just enough for the 44px arrows, so ~3 cards still fit */
+  --lib-arrow-gutter-desktop: 56px; /* laptop: more room is available, so a bit more breathing space */
+  --lib-play-btn-size: 32px;
+  --lib-play-btn-border: 6px 0 6px 10px; /* play triangle */
+
+  /* ===== Case-study phone images (2026-12-31 re-size) =====
+     50% made these smaller than the library cards, so sized to match
+     the intro video instead: 182px laptop, 170px phone. */
+  --cs-phone-w-desktop: 182px;
+  --cs-phone-w-mobile: 170px;
+  --cs-phone-ring: 3.5px;           /* black phone border — aim 3–4px */
+  --cs-phone-ring-glow: 4px;
+  --cs-phone-radius: 9px;
+  --cs-island-top: 6px;
+  --cs-island-h: 9px;
+
+  /* ===== Brand grid (2026-12-31 new) =====
+     Desktop/tablet rows of 4/5/4; the clamp() lets it shrink smoothly
+     at tablet widths ("laptop layout, scaled to fit") instead of
+     wrapping. Phone uses its own rows of 3/2/3/2/3. */
+  --brand-circle-desktop: clamp(85px, 13vw, 150px);
+  --brand-row-gap-desktop: clamp(12px, 3vw, 28px);
+  --brand-circle-mobile: clamp(90px, 24vw, 100px);
+  --brand-row-gap-mobile: clamp(10px, 4vw, 20px);
+  --brand-img-fit: 72%;       /* default logo size inside its circle */
+  --brand-img-fit-wide: 88%;  /* wordmark-style logos (Runway, Carol, Doola, CUFT) */
+
+  /* ===== Video lightbox (new) ===== */
+  --video-modal-z: 100000;
+  --video-modal-h-desktop: 80vh;    /* was a 420px-wide cap; now ~80% of window height */
+  --video-modal-w-mobile: 94vw;
+  --video-modal-max-h-mobile: 90vh;
+  --video-modal-w-desktop: min(32vw, 420px);
+  --video-modal-max-h-desktop: 88vh;
 }
 
 *{box-sizing:border-box}
@@ -1290,17 +1344,36 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   max-width: 1200px;
   margin: 0 auto;
   display: grid;
-  grid-template-columns: 520px 1fr;
+  /* Column is wider than the video itself so the (now-small) video has
+     breathing room instead of sitting flush against the section edge;
+     .ugc-hero-video's flex centering (below) centers it in that space. */
+  grid-template-columns: calc(var(--hero-video-w-desktop) + 48px) 1fr;
   gap: 3rem;
   align-items: center;
 }
 
+.page-ugc .ugc-hero-copy{
+  /* Without this, a grid track's implicit min-width is its content's
+     min-content size, which can force the name text (and the whole
+     grid) wider than the viewport instead of wrapping — this is what
+     was cutting "Lisa Eshun-Wilson, Ph.D." off on the right. */
+  min-width: 0;
+}
+
+.page-ugc .ugc-hero-name{
+  overflow-wrap: break-word;
+}
+
 .page-ugc .ugc-hero-video-el{
-  width: 100%;
+  /* explicit width (not 100%) so a wider parent column — e.g. the
+     769–980px tablet range, where the grid collapses to 1fr — can't
+     stretch the video back out */
+  width: var(--hero-video-w-desktop);
+  max-width: var(--hero-video-w-desktop);
   aspect-ratio: 9 / 16;
   display: block;
-  border-radius: 28px;
-  border: 10px solid #111;
+  border-radius: 14px;      /* was 28px — scaled to the smaller video */
+  border: 4px solid #111;   /* was 10px — aim 3-4px */
   background: #111;
   object-fit: cover;
 }
@@ -1699,18 +1772,9 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   align-items: center;
 }
 
-.page-ugc .ugc-hero-video-el {
-  transform: scale(0.7); /* 30% smaller */
-  transform-origin: center;
-}
-
-/* Desktop-only safety (keeps mobile natural) */
-@media (min-width: 1024px) {
-  .page-ugc .ugc-hero-video-el {
-    transform: scale(0.7);
-    transform-origin: center;
-  }
-}
+/* Real width now comes from the --hero-video-w-desktop grid column (see
+   .page-ugc .ugc-hero-inner) instead of a transform, so no blank space
+   is left behind in the layout. */
 
 /* ==================== UGC VIDEO CAROUSEL: shrink by 30% ==================== */
 /* (UGC page only; affects both UGC video sections) */
@@ -1941,7 +2005,7 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   overflow-x: auto !important;
   overflow-y: hidden !important;
   -webkit-overflow-scrolling: touch;
-  touch-action: pan-x;
+  touch-action: pan-x pan-y; /* allow vertical page scroll even when a swipe starts on the carousel */
   scroll-snap-type: x mandatory;
   padding-top: 3.25rem; /* makes room so the top pill isn't clipped */
 }
@@ -2199,10 +2263,11 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   flex-direction: column;
   align-items: center;
   gap: 16px;
+  align-self: center; /* center vertically beside the text on laptop */
 }
 .case-study-phone-wrap {
   width: 100%;
-  max-width: 240px;
+  max-width: var(--cs-phone-w-desktop); /* matches the intro video width */
 }
 .case-study-phone-wrap .ugc-phone {
   max-width: 100%;
@@ -2230,7 +2295,7 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
     order: -1;
   }
   .case-study-phone-wrap {
-    max-width: 220px;
+    max-width: var(--cs-phone-w-mobile); /* matches the intro video width */
     margin: 0 auto;
   }
 }
@@ -2367,62 +2432,88 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   letter-spacing: .1em;
 }
 
-/* ── Logo scroll carousel ── */
-.logo-scroll-wrap {
-  overflow: hidden;
-  position: relative;
-  width: 100%;
-  padding: 20px 0 48px;
+/* ── Brand grid (still, staggered rows) ── */
+.brand-grid {
+  padding: 8px 16px 48px;
 }
 
-/* Fade edges */
-.logo-scroll-wrap::before,
-.logo-scroll-wrap::after {
-  content: '';
-  position: absolute;
-  top: 0; bottom: 0;
-  width: 120px;
-  z-index: 2;
-  pointer-events: none;
+.brand-grid-mobile { display: none; }
+
+.brand-row {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: var(--brand-row-gap-desktop) var(--brand-row-gap-desktop);
+  max-width: 980px;
+  margin: 0 auto var(--brand-row-gap-desktop);
 }
-.logo-scroll-wrap::before {
-  left: 0;
-  background: linear-gradient(to right, #fff 0%, transparent 100%);
-}
-.logo-scroll-wrap::after {
-  right: 0;
-  background: linear-gradient(to left, #fff 0%, transparent 100%);
+.brand-row:last-child { margin-bottom: 0; }
+
+.brand-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: var(--brand-circle-desktop);
 }
 
-.logo-scroll-track {
+.brand-circle {
+  width: var(--brand-circle-desktop);
+  height: var(--brand-circle-desktop);
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.12); /* thin light-gray border on white circles */
   display: flex;
   align-items: center;
-  gap: 56px;
-  width: max-content;
-  animation: logoScroll 44s linear infinite;
-}
-.logo-scroll-track:hover {
-  animation-play-state: paused;
-}
-
-@keyframes logoScroll {
-  from { transform: translateX(0); }
-  to   { transform: translateX(-50%); }
-}
-
-.logo-scroll-item {
-  height: 60px;
-  width: auto;
-  object-fit: contain;
-  display: block;
+  justify-content: center;
+  overflow: hidden;
   flex-shrink: 0;
 }
 
-@media (max-width: 768px) {
-  .logo-scroll-item { height: 43px; }
-  .logo-scroll-track { gap: 40px; }
-  .logo-scroll-wrap::before,
-  .logo-scroll-wrap::after { width: 60px; }
+.brand-circle img {
+  width: var(--brand-img-fit);
+  height: var(--brand-img-fit);
+  object-fit: contain; /* never crop or stretch */
+  display: block;
+}
+
+/* Wordmark-style logos read as smaller inside the default fit box —
+   give them more room so every logo feels equally prominent. */
+.brand-circle.is-wide img {
+  width: var(--brand-img-fit-wide);
+  height: var(--brand-img-fit-wide);
+}
+
+/* Specode's own dark teal background fills the circle — no white padding */
+.brand-circle.is-specode {
+  background: none;
+  border: none;
+}
+.brand-circle.is-specode img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.brand-name {
+  font-size: 0.85rem;
+  color: #333;
+  text-align: center;
+  max-width: 130px;
+  line-height: 1.25;
+}
+
+@media (max-width: 600px) {
+  .brand-grid-desktop { display: none; }
+  .brand-grid-mobile { display: block; }
+
+  .brand-row {
+    gap: var(--brand-row-gap-mobile) var(--brand-row-gap-mobile);
+    margin-bottom: var(--brand-row-gap-mobile);
+  }
+  .brand-item { width: var(--brand-circle-mobile); }
+  .brand-circle { width: var(--brand-circle-mobile); height: var(--brand-circle-mobile); }
+  .brand-name { font-size: 0.78rem; max-width: var(--brand-circle-mobile); }
 }
 
 /* ===== UGC Center Carousel ===== */
@@ -2459,17 +2550,17 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   opacity: 1;
 }
 
-/* iPhone-style frame */
+/* iPhone-style frame (generic — case-study phone images use this) */
 .ugc-phone{
   position: relative;
   width: 100%;
   aspect-ratio: 9/16;
-  border-radius: 14px;
+  border-radius: var(--cs-phone-radius);
   overflow: hidden;
   background: #000;
   box-shadow:
-    0 0 0 7px #1c1c1e,
-    0 0 0 8px rgba(255,255,255,0.07),
+    0 0 0 var(--cs-phone-ring) #1c1c1e,
+    0 0 0 var(--cs-phone-ring-glow) rgba(255,255,255,0.07),
     0 22px 55px rgba(0,0,0,0.30);
 }
 
@@ -2477,11 +2568,11 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
 .ugc-phone::after{
   content: '';
   position: absolute;
-  top: 10px;
+  top: var(--cs-island-top);
   left: 50%;
   transform: translateX(-50%);
   width: 25%;
-  height: 14px;
+  height: var(--cs-island-h);
   background: #1c1c1e;
   border-radius: 999px;
   z-index: 5;
@@ -2610,9 +2701,9 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
 .ugc-arrow--prev{ left: 10px; }
 .ugc-arrow--next{ right: 10px; }
 
-/* optional: hide arrows on tiny screens if you want */
+/* Keep a 44x44px minimum tap target even on small phones */
 @media (max-width: 420px){
-  .ugc-arrow{ width: 40px; height: 40px; font-size: 24px; }
+  .ugc-arrow{ width: 44px; height: 44px; font-size: 22px; }
 }
 
 .ig-wrap{
@@ -2783,13 +2874,13 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
     justify-content: center;
   }
 
-  /* IMPORTANT: kill the global scale on mobile so it doesn't drift right */
+  /* Real width (not a transform) so no blank space is left behind. */
   .page-ugc .ugc-hero-video-el{
     transform: none !important;
     transform-origin: center center !important;
     display: block;
-    width: min(88vw, 340px);
-    max-width: 340px;
+    width: var(--hero-video-w-mobile);
+    max-width: var(--hero-video-w-mobile);
     margin: 0 auto;
   }
 
@@ -2882,12 +2973,17 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   scroll-snap-stop: always;
 }
 
-/* =================== Niche Carousels — 20% smaller slides =================== */
+/* =================== Niche Carousels — 50% smaller cards (2026-12-30) =================== */
 /* To add a new niche: create a new <section class="ugc-videos card niche-carousel"> following the same pattern */
+/* Sizes come from the --lib-* variables at the top of this file. */
 
 .niche-carousel .ugc-slide {
-  flex: 0 0 128px !important;
-  width: 128px !important;
+  flex: 0 0 var(--lib-card-w-mobile) !important;
+  width: var(--lib-card-w-mobile) !important;
+  /* Pin the grid column to the card width — otherwise the nowrap pill
+     label below (wider than the tiny card) stretches this auto-sized
+     grid column, and the phone/video widens along with it. */
+  grid-template-columns: var(--lib-card-w-mobile) !important;
   scroll-snap-align: center;
   scroll-snap-stop: always;
 }
@@ -2900,27 +2996,77 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   top: auto !important;
   left: auto !important;
   bottom: auto !important;
-  font-size: 11px !important;
+  font-size: 11px !important;   /* floor — never shrink below this */
   padding: 3px 6px !important;
+  white-space: nowrap;          /* let the pill run wider than the tiny card instead of clipping */
+  max-width: none !important;
+  width: auto !important;       /* size to the label text, not the old 140px min-width */
+  min-width: 0 !important;
 }
 
-/* Reduce top padding (type pill is now in flow, not floating above) */
 .niche-carousel .ugc-track[data-ugc-track] {
-  padding-top: 12px !important;
-  padding-bottom: 30px !important;
+  padding: var(--lib-track-pad) !important;
+  gap: var(--lib-track-gap) !important;
+  /* Static side margin (not scrolling padding) so the arrows — which
+     overlay the carousel at a fixed position — always sit over bare
+     background, never over a card, at any scroll position. */
+  width: calc(100% - (var(--lib-arrow-gutter) * 2)) !important;
+  margin: 0 auto !important;
 }
 
 .niche-carousel .ugc-spacer {
-  flex: 0 0 calc((100% - 128px) / 2);
+  flex: 0 0 calc((100% - var(--lib-card-w-mobile)) / 2);
+}
+
+/* Scale the phone frame to match the smaller card: thinner ring,
+   smaller corner radius, smaller notch */
+.niche-carousel .ugc-phone {
+  border-radius: var(--lib-phone-radius);
+  box-shadow:
+    0 0 0 var(--lib-phone-ring) #1c1c1e,
+    0 0 0 var(--lib-phone-ring-glow) rgba(255,255,255,0.07),
+    0 11px 28px rgba(0,0,0,0.30);
+}
+
+.niche-carousel .ugc-phone::after {
+  top: var(--lib-island-top);
+  height: var(--lib-island-h);
+}
+
+/* Smaller tap target to match the smaller card (still backed by the
+   whole card being clickable/tappable to open the lightbox) */
+.niche-carousel .ugc-play-btn {
+  width: var(--lib-play-btn-size);
+  height: var(--lib-play-btn-size);
+}
+
+.niche-carousel .ugc-play-btn::after {
+  border-width: var(--lib-play-btn-border);
+  margin-left: 2px;
+}
+
+/* On phone the 46px gutter only just fits the 44px arrow — pull it in
+   from the default 10px inset so it stays inside the gutter and never
+   overlaps a card. */
+.niche-carousel .ugc-arrow--prev { left: 2px; }
+.niche-carousel .ugc-arrow--next { right: 2px; }
+
+@media (min-width: 900px) {
+  .niche-carousel .ugc-arrow--prev { left: 10px; }
+  .niche-carousel .ugc-arrow--next { right: 10px; }
 }
 
 @media (min-width: 900px) {
   .niche-carousel .ugc-slide {
-    flex: 0 0 145px !important;
-    width: 145px !important;
+    flex: 0 0 var(--lib-card-w-desktop) !important;
+    width: var(--lib-card-w-desktop) !important;
+    grid-template-columns: var(--lib-card-w-desktop) !important;
   }
   .niche-carousel .ugc-spacer {
-    flex: 0 0 calc((100% - 145px) / 2);
+    flex: 0 0 calc((100% - var(--lib-card-w-desktop)) / 2);
+  }
+  .niche-carousel .ugc-track[data-ugc-track] {
+    width: calc(100% - (var(--lib-arrow-gutter-desktop) * 2)) !important;
   }
 }
 
@@ -3168,6 +3314,77 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   }
   .ugc-play-btn.is-hidden {
     display: none;
+  }
+}
+
+/* =================== Library video lightbox (2026-12-30) =================== */
+/* Tapping a (now-small) library card opens the video here, large, with sound. */
+
+.ugc-video-modal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  z-index: var(--video-modal-z);
+  background: rgba(0, 0, 0, 0.92);
+  align-items: center;
+  justify-content: center;
+  padding: 24px;
+}
+
+.ugc-video-modal.is-open {
+  display: flex;
+}
+
+.ugc-video-modal-inner {
+  position: relative;
+  width: var(--video-modal-w-mobile);
+  max-height: var(--video-modal-max-h-mobile);
+  aspect-ratio: 9 / 16;
+}
+
+.ugc-video-modal-video {
+  width: 100%;
+  height: 100%;
+  max-height: var(--video-modal-max-h-mobile);
+  display: block;
+  border-radius: 14px;
+  background: #000;
+  object-fit: contain;
+}
+
+.ugc-video-modal-close {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 999px;
+  background: rgba(0, 0, 0, 0.55);
+  color: #fff;
+  font-size: 24px;
+  line-height: 1;
+  cursor: pointer;
+  display: grid;
+  place-items: center;
+  z-index: 1;
+}
+
+.ugc-video-modal-close:hover {
+  background: rgba(0, 0, 0, 0.75);
+}
+
+@media (min-width: 640px) {
+  .ugc-video-modal-inner {
+    /* Height-driven (was a width cap of ~420px): width derives from
+       the 9/16 aspect-ratio set above. */
+    height: var(--video-modal-h-desktop);
+    width: auto;
+    max-width: 92vw;
+    max-height: 92vh;
+  }
+  .ugc-video-modal-video {
+    max-height: none;
   }
 }
 
