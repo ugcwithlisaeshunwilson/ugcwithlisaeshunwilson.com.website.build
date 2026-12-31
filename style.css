@@ -2484,12 +2484,17 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   height: var(--brand-img-fit-wide);
 }
 
-/* Specode's own dark teal background fills the circle — no white padding */
-.brand-circle.is-specode {
+/* Logos whose own square background is a solid brand color (Rest, Specode,
+   Runable, ONNO, Finvest): let that color fill the whole circle instead of
+   sitting on white padding. The source image is a solid-color square, so
+   object-fit:cover crops it to the inscribed circle with no gaps or edges. */
+.brand-circle.is-specode,
+.brand-circle.is-colorbg {
   background: none;
   border: none;
 }
-.brand-circle.is-specode img {
+.brand-circle.is-specode img,
+.brand-circle.is-colorbg img {
   width: 100%;
   height: 100%;
   object-fit: cover;
