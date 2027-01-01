@@ -1312,9 +1312,10 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
    Add this to ugc.html:  <body class="page-ugc">
    ========================================================= */
 
-/* 1) Force sticky header to stay taupe on the UGC page */
+/* 1) Sticky header: 95% solid white at all times, so the black logo and
+   menu icon stay readable over photos and dark sections. */
 .page-ugc .site-header {
-  background-color: rgba(207, 219, 227, 0.10) !important;
+  background-color: rgba(255, 255, 255, 0.95) !important;
   backdrop-filter: saturate(120%) blur(6px);
   -webkit-backdrop-filter: saturate(120%) blur(6px);
 }
@@ -1505,6 +1506,22 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
 .page-ugc .ugc-connect-icon img{
   width: 28px;
   height: 28px;
+}
+
+/* Five icons (Email, X, Instagram, TikTok, YouTube) need a touch less
+   room to stay on one row without side-scrolling at 360px and below. */
+@media (max-width: 400px) {
+  .page-ugc .ugc-connect-icons {
+    gap: 0.5rem;
+  }
+  .page-ugc .ugc-connect-icon {
+    width: 50px;
+    height: 50px;
+  }
+  .page-ugc .ugc-connect-icon img {
+    width: 24px;
+    height: 24px;
+  }
 }
 
 .page-ugc .ugc-connect-email{
@@ -3541,6 +3558,7 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
    below switches them on. */
 .footer-link-short { display: none; }
 .footer-official-mobile { display: none; }
+.footer-social-mobile { display: none; }
 
 /* Responsive: 3 cols on tablet */
 @media (max-width: 900px) {
@@ -3588,6 +3606,31 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
 
   .footer-link-full { display: none; }
   .footer-link-short { display: inline; }
+
+  /* Small icon row standing in for the hidden Socials column, on pages
+     that have no other social icons visible at this width. */
+  .footer-social-mobile {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    padding: 14px 24px 2px;
+  }
+  .footer-social-mobile a {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+  }
+  .footer-social-mobile img {
+    width: 16px;
+    height: 16px;
+    display: block;
+  }
 
   .footer-official-mobile {
     display: block;
