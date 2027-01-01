@@ -2350,28 +2350,52 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   }
 }
 
-/* ===== Case study cards (2026-12-31 redesign) =====
+/* ===== Case study cards =====
    Pale pink card, no border, large rounded corners. Phone column is a
    fixed ~182px (see the .case-study-card .case-study-grid rule above)
    so the text column is free to be >=300px wide instead of an even
-   1fr/1fr split, which is what kept these cards tall and narrow. */
+   1fr/1fr split, which is what kept these cards tall and narrow.
+
+   One swipeable row at every screen width, same pattern as the
+   testimonials row below: cards keep their current fixed width (600px
+   desktop, 280px phone) and the row scrolls/snaps horizontally so part
+   of the next card always peeks in, instead of wrapping or stacking. */
 .case-study-cards-wrap {
   display: flex;
-  flex-direction: column;
+  flex-wrap: nowrap;
+  align-items: stretch;
   gap: 40px;
+  width: 90vw;
+  max-width: 90vw;
+  position: relative;
+  left: 50%;
+  transform: translateX(-50%);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-left: 4px;
+  -webkit-overflow-scrolling: touch;
+  padding-bottom: 14px;
+  justify-content: safe center;
+  scrollbar-width: none;
 }
+.case-study-cards-wrap::-webkit-scrollbar { display: none; }
 .case-study-card {
   background: #F8EBF1;
   border: none;
-  border-radius: var(--cs-card-radius-mobile);
-  padding: 28px 20px 24px;
+  border-radius: var(--cs-card-radius-desktop);
+  padding: 28px 24px 24px;
   display: flex;
   flex-direction: column;
+  flex: 0 0 600px;
+  scroll-snap-align: start;
 }
-.case-study-card .case-study-header { margin-bottom: 24px; }
+.case-study-card .case-study-header { margin-bottom: 28px; }
 .case-study-card .case-study-grid { flex: 1; }
+.case-study-card .cs-arrow-text { white-space: nowrap; }
 
-/* Below 768px: stack phone above text, like before */
+/* Below 768px: stack phone above text, and shrink the card to ~280px
+   with part of the next one visible, edge to edge. */
 @media (max-width: 767px) {
   .case-study-card .case-study-grid {
     grid-template-columns: 1fr;
@@ -2385,32 +2409,18 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
     margin: 0 auto;
   }
 
-  /* Swipeable row, edge to edge, like the testimonials row below: ~280px
-     per card with part of the next one visible, snapping on swipe. */
   .case-study-cards-wrap {
-    flex-direction: row;
-    flex-wrap: nowrap;
-    align-items: stretch;
     gap: 16px;
     width: 100vw;
     max-width: 100vw;
-    position: relative;
-    left: 50%;
-    transform: translateX(-50%);
-    overflow-x: auto;
-    overscroll-behavior-x: contain;
-    scroll-snap-type: x mandatory;
     scroll-padding-left: 16px;
     scroll-padding-right: 16px;
-    -webkit-overflow-scrolling: touch;
     padding: 4px 16px 14px;
-    scrollbar-width: none;
   }
-  .case-study-cards-wrap::-webkit-scrollbar { display: none; }
 
   .case-study-card {
     flex: 0 0 280px;
-    scroll-snap-align: start;
+    border-radius: var(--cs-card-radius-mobile);
     width: auto;
     max-width: none;
     margin: 0;
@@ -2426,41 +2436,16 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   .case-study-card .cs-label { font-size: 11px; }
   .case-study-card .cs-emoji { font-size: .85rem; }
   .case-study-card .case-study-logo-flat { width: 56px; }
-  .case-study-card .cs-arrow-text { font-size: 1.15rem; }
+  .case-study-card .cs-arrow-text { font-size: 1.15rem; white-space: normal; }
   .case-study-card .cs-arrow { font-size: 1.05rem; }
   .case-study-card .case-study-views { font-size: 1.3rem; }
 }
 
-/* 768px-1199px: one card per row, centered, ~600px wide */
+/* Override the old pre-card .case-study-right{order:-1} rule (still live
+   at 768-899px from the standalone-section days) so the phone stays on
+   the right, not flipped to the left, in that range. */
 @media (min-width: 768px) {
-  .case-study-cards-wrap {
-    max-width: 600px;
-    margin: 0 auto;
-  }
-  .case-study-card {
-    border-radius: var(--cs-card-radius-desktop);
-    padding: 28px 24px 24px;
-  }
-  .case-study-card .case-study-header { margin-bottom: 28px; }
-  .case-study-card .cs-arrow-text { white-space: nowrap; }
-  /* Override the old pre-card .case-study-right{order:-1} rule (still
-     live at 768-899px from the standalone-section days) so the phone
-     stays on the right, not flipped to the left, in that range. */
   .case-study-card .case-study-right { order: 0; }
-}
-/* 1200px+: two cards per row, ~560-600px each */
-@media (min-width: 1200px) {
-  .case-study-cards-wrap {
-    flex-direction: row;
-    align-items: stretch;
-    justify-content: center;
-    max-width: none;
-    gap: 40px;
-  }
-  .case-study-card {
-    flex: 1 1 0;
-    min-width: 0;
-  }
 }
 
 /* ==================== Testimonials ==================== */
@@ -2708,6 +2693,9 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   text-align: center;
   margin: 0 0 40px;
   letter-spacing: .1em;
+  /* Full-height (lining) figures so "100" doesn't read as "1OO" next to
+     this font's lowercase-height default digits. */
+  font-variant-numeric: lining-nums;
 }
 
 /* ── Brand grid (still, staggered rows) ── */
@@ -3548,6 +3536,12 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   text-transform: uppercase;
 }
 
+/* Shortened mobile link labels (see markup) and the standalone Official
+   line below the columns both stay hidden until the <768px phone layout
+   below switches them on. */
+.footer-link-short { display: none; }
+.footer-official-mobile { display: none; }
+
 /* Responsive: 3 cols on tablet */
 @media (max-width: 900px) {
   .footer-columns {
@@ -3563,6 +3557,53 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   }
   .site-footer-full {
     padding-top: 40px;
+  }
+}
+
+/* Phone footer (<768px): three equal, left-aligned columns in one row --
+   Portfolio, Clients, Connect, in that order. Socials is hidden, and the
+   Official column is replaced by a single centered link line below the
+   columns. This wins over the two broader breakpoints above on source
+   order (same specificity, max-width: 767px is the narrowest match). */
+@media (max-width: 767px) {
+  .footer-columns {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 12px;
+  }
+  .footer-col--socials,
+  .footer-col--official {
+    display: none;
+  }
+  .footer-col--portfolio { order: 1; }
+  .footer-col--clients { order: 2; }
+  .footer-col--connect { order: 3; }
+
+  /* The uppercase, letter-spaced column headings are each one unbreakable
+     word -- tighten size/tracking so all three fit their third of the row
+     on the narrowest phones without forcing the page to scroll sideways. */
+  .footer-col-head {
+    font-size: .6rem;
+    letter-spacing: .08em;
+  }
+
+  .footer-link-full { display: none; }
+  .footer-link-short { display: inline; }
+
+  .footer-official-mobile {
+    display: block;
+    text-align: center;
+    padding: 4px 24px 28px;
+  }
+  .footer-official-mobile a {
+    font-family: 'Inter', sans-serif;
+    font-size: .78rem;
+    color: rgba(255,255,255,.78);
+    text-decoration: none;
+  }
+  .footer-official-mobile a:hover { color: #fff; }
+  .footer-official-mobile span {
+    color: rgba(255,255,255,.35);
+    margin: 0 8px;
   }
 }
 
