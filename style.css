@@ -2385,13 +2385,35 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
     margin: 0 auto;
   }
 
-  /* Cards 35% narrower than the container, centered, everything inside
-     scaled down to match. Text never drops below 13px, and the card is
-     left to grow taller rather than cut anything off. */
+  /* Swipeable row, edge to edge, like the testimonials row below: ~280px
+     per card with part of the next one visible, snapping on swipe. */
+  .case-study-cards-wrap {
+    flex-direction: row;
+    flex-wrap: nowrap;
+    align-items: stretch;
+    gap: 16px;
+    width: 100vw;
+    max-width: 100vw;
+    position: relative;
+    left: 50%;
+    transform: translateX(-50%);
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scroll-snap-type: x mandatory;
+    scroll-padding-left: 16px;
+    scroll-padding-right: 16px;
+    -webkit-overflow-scrolling: touch;
+    padding: 4px 16px 14px;
+    scrollbar-width: none;
+  }
+  .case-study-cards-wrap::-webkit-scrollbar { display: none; }
+
   .case-study-card {
-    width: 65%;
-    max-width: 65%;
-    margin: 0 auto;
+    flex: 0 0 280px;
+    scroll-snap-align: start;
+    width: auto;
+    max-width: none;
+    margin: 0;
     padding: 18px 13px 16px;
   }
   .case-study-card .case-study-header { margin-bottom: 16px; }
@@ -2465,6 +2487,7 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   left: 50%;
   transform: translateX(-50%);
   overflow-x: auto;
+  overscroll-behavior-x: contain;
   scroll-snap-type: x mandatory;
   scroll-padding-left: 4px;
   -webkit-overflow-scrolling: touch;
@@ -2474,16 +2497,23 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
      back to flex-start if the cards ever do overflow, so scrolling to
      the first card still works. */
   justify-content: safe center;
+  /* Gray scrollbar hidden on desktop; the row still scrolls and the
+     arrow/dot controls below it handle navigation. */
+  scrollbar-width: none;
 }
+.testimonials-grid::-webkit-scrollbar { display: none; }
 .testimonials-grid > .testimonial-card {
-  flex: 0 0 clamp(260px, 78%, 320px);
+  flex: 0 0 400px;
   scroll-snap-align: start;
+}
+.testimonials-grid > .testimonial-card.testimonial-card--wide {
+  flex-basis: 480px;
 }
 .testimonial-card {
   background: #fff;
   border: 2px solid #ff5fa2;
   border-radius: 16px;
-  padding: 40px 32px 32px;
+  padding: 32px 28px 24px;
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -2542,6 +2572,7 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   letter-spacing: .03em;
   color: #ff5fa2;
   margin: 0 0 12px;
+  white-space: nowrap;
 }
 .testimonial-quote strong {
   font-style: normal;
@@ -2561,20 +2592,95 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   }
 }
 
-/* Testimonial cards 35% narrower than before, everything inside scaled
-   to match (2026-12-31). Text never drops below 13px; cards grow
-   taller instead of cutting anything off. Placed after the rules above
-   so it wins on source order at equal specificity. */
+/* Testimonial cards edge to edge on phone, ~290px with part of the next
+   one visible, everything inside scaled to match. Quote text never
+   drops below 14px; cards grow taller instead of cutting anything off.
+   Placed after the rules above so it wins on source order at equal
+   specificity. */
 @media (max-width: 767px) {
-  .testimonials-grid > .testimonial-card {
-    flex-basis: clamp(169px, 51%, 208px);
+  .testimonials-grid {
+    width: 100vw;
+    max-width: 100vw;
+    padding: 0 16px 14px;
+    scroll-padding-left: 16px;
+    scroll-padding-right: 16px;
   }
-  .testimonial-card { padding: 21px 16px 18px; }
+  .testimonials-grid > .testimonial-card,
+  .testimonials-grid > .testimonial-card.testimonial-card--wide {
+    flex-basis: clamp(250px, 76%, 290px);
+  }
+  .testimonial-card { padding: 20px 16px 16px; }
   .testimonial-logo-wrap { width: 78px; height: 78px; margin-bottom: 16px; }
   .testimonial-stars { font-size: .95rem; margin-bottom: 10px; }
   .testimonial-card-heading { font-size: .6rem; margin-bottom: 11px; }
-  .testimonial-quote { font-size: 13px; line-height: 1.6; margin-bottom: 16px; }
+  .testimonial-quote { font-size: 14px; line-height: 1.6; margin-bottom: 16px; }
+  .testimonial-stat { font-size: 12px; }
   .testimonial-reviewer { font-size: 1.1rem; }
+}
+
+/* Arrow + dot controls shared by the case-study and testimonial swipe
+   rows (not the video/photo carousels, which keep their own arrows). */
+.carousel-controls {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 24px;
+}
+.carousel-controls.is-hidden { display: none; }
+.carousel-arrow {
+  width: 44px;
+  height: 44px;
+  flex-shrink: 0;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid #ff5fa2;
+  background: #fff;
+  color: #ff5fa2;
+  font-size: 18px;
+  line-height: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: background .2s, color .2s, opacity .2s;
+}
+.carousel-arrow:hover:not(:disabled) {
+  background: #ff5fa2;
+  color: #fff;
+}
+.carousel-arrow:disabled {
+  opacity: .35;
+  cursor: default;
+}
+.carousel-arrow:focus-visible {
+  outline: 2px solid #ff5fa2;
+  outline-offset: 2px;
+}
+.carousel-dots {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.carousel-dot {
+  width: 9px;
+  height: 9px;
+  padding: 0;
+  border-radius: 50%;
+  border: 1.5px solid #ff5fa2;
+  background: transparent;
+  cursor: pointer;
+  transition: background .2s;
+}
+.carousel-dot[aria-current="true"] {
+  background: #ff5fa2;
+}
+.carousel-dot:focus-visible {
+  outline: 2px solid #ff5fa2;
+  outline-offset: 2px;
+}
+@media (min-width: 768px) {
+  .carousel-arrow { width: 48px; height: 48px; font-size: 20px; }
 }
 
 /* Past Clients — infinite scrolling banner */
@@ -2625,7 +2731,7 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 10px;
+  gap: 0;
   width: var(--brand-circle-desktop);
 }
 
@@ -2681,11 +2787,9 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
 }
 
 .brand-name {
-  font-size: 0.85rem;
-  color: #333;
-  text-align: center;
-  max-width: 130px;
-  line-height: 1.25;
+  /* Names stay in the logo's alt text for screen readers; the visible
+     label is hidden so the grid reads as a clean logo wall. */
+  display: none;
 }
 
 @media (max-width: 600px) {
@@ -2698,7 +2802,6 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   }
   .brand-item { width: var(--brand-circle-mobile); }
   .brand-circle { width: var(--brand-circle-mobile); height: var(--brand-circle-mobile); }
-  .brand-name { font-size: 0.78rem; max-width: var(--brand-circle-mobile); }
 }
 
 /* ===== UGC Center Carousel ===== */
