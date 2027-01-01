@@ -1432,8 +1432,10 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   height: 26px;
 }
 
-/* Mobile */
-@media (max-width: 980px){
+/* Mobile / stacked hero — below the 900px desktop-hero breakpoint
+   (2026-12-31: moved from 980px so "desktop" starts exactly at 900px,
+   matching the case-study cards' own 900px breakpoint) */
+@media (max-width: 899px){
   .page-ugc .ugc-hero-inner{
     grid-template-columns: 1fr;
   }
@@ -1818,9 +1820,19 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   }
 }
 
-@media (min-width: 981px){
+/* Desktop hero (2026-12-31): breakpoint moved from 981px to 900px, name
+   size reduced 30% from its previous clamp(4rem,7vw,6.5rem), intro video
+   enlarged 20% (182px -> ~218px) via the shared --hero-video-w-desktop
+   var (used only by the hero, so safe to redefine here). */
+@media (min-width: 900px){
+  :root{
+    --hero-video-w-desktop: 218px;
+  }
   .page-ugc .ugc-hero-name{
-    font-size: clamp(4rem, 7vw, 6.5rem);
+    font-size: clamp(2.8rem, 4.9vw, 4.55rem);
+  }
+  .page-ugc .ugc-hero{
+    padding-top: 180px; /* extra room so the name's full ascenders clear the sticky header */
   }
 }
 
