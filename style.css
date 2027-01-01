@@ -2535,6 +2535,14 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
 }
 .testimonial-quote p { margin: 0 0 1em; }
 .testimonial-quote p:last-child { margin-bottom: 0; }
+.testimonial-stat {
+  font-family: 'Inter', sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .03em;
+  color: #ff5fa2;
+  margin: 0 0 12px;
+}
 .testimonial-quote strong {
   font-style: normal;
   color: #111;
@@ -2626,7 +2634,7 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   height: var(--brand-circle-desktop);
   border-radius: 50%;
   background: #fff;
-  border: 1px solid rgba(0,0,0,0.12); /* thin light-gray border on white circles */
+  border: none;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -2646,6 +2654,14 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
 .brand-circle.is-wide img {
   width: var(--brand-img-fit-wide);
   height: var(--brand-img-fit-wide);
+}
+/* Carol and Doola are wide/short wordmarks whose corners reached the
+   edge of the circular mask at the shared is-wide size. Slightly
+   smaller keeps clear space on both sides with nothing cropped. */
+.brand-circle.is-wide img[src*="carolbike"],
+.brand-circle.is-wide img[src*="doola"] {
+  width: 85%;
+  height: 85%;
 }
 
 /* Logos whose own square background is a solid brand color (Rest, Specode,
