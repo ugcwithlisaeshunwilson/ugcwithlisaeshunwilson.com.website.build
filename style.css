@@ -2234,10 +2234,17 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   grid-template-columns: 1fr var(--cs-phone-w-desktop);
   gap: 24px;
   max-width: none;
+  /* Stretch both columns to the same (equal-height-card) row height, so
+     the stats list below can absorb the leftover space and the logo/
+     Instagram-link row lands in the same spot on every card. */
+  align-items: stretch;
 }
 .case-study-card .case-study-left {
   min-width: 0; /* let the grid track shrink to the available width instead
                    of growing to fit the callout's unwrapped min-content */
+}
+.case-study-card .case-study-stats {
+  flex: 1;
 }
 .case-study-card .case-study-callout {
   flex-wrap: wrap; /* logo can drop to its own line if the Instagram
@@ -2295,15 +2302,48 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   align-items: center;
   gap: 14px;
 }
-.case-study-logo-flat {
+/* Circular logo frame: a fixed-size circle per logo, filled one of two
+   ways depending on the source art. Default (no modifier) is for logos
+   on a white/clear background -- white circle, padded, object-fit:contain
+   so no letters get cut off. --solid is for logos whose own artwork is a
+   filled square/circle (a solid brand color, or Nova's logo which is
+   already a ring) -- no padding, object-fit:cover so that color or ring
+   runs edge-to-edge with no white showing in the corners. */
+.case-study-logo-circle {
   width: 86px;
-  height: auto;
-  object-fit: contain;
-  display: block;
+  height: 86px;
+  border-radius: 50%;
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   flex-shrink: 0;
+  background: #fff;
+  box-sizing: border-box;
   transition: opacity .2s;
 }
-.case-study-logo-flat:hover { opacity: .75; }
+.case-study-logo-circle:hover { opacity: .75; }
+.case-study-logo-circle .case-study-logo-flat {
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  padding: 12px;
+  box-sizing: border-box;
+  display: block;
+}
+.case-study-logo-circle--solid {
+  background: transparent;
+}
+.case-study-logo-circle--solid .case-study-logo-flat {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  padding: 0;
+  object-fit: cover;
+}
 .case-study-arrow-link {
   display: flex;
   align-items: center;
@@ -2452,7 +2492,7 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   .case-study-card .cs-stat-body { font-size: 13px; line-height: 1.4; }
   .case-study-card .cs-label { font-size: 11px; }
   .case-study-card .cs-emoji { font-size: .85rem; }
-  .case-study-card .case-study-logo-flat { width: 56px; }
+  .case-study-card .case-study-logo-circle { width: 56px; height: 56px; }
   .case-study-card .cs-arrow-text { font-size: 1.15rem; white-space: normal; }
   .case-study-card .cs-arrow { font-size: 1.05rem; }
   .case-study-card .case-study-views { font-size: 1.3rem; }
@@ -2531,6 +2571,17 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   justify-content: center;
   margin: 0 auto 24px;
   flex-shrink: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  box-sizing: border-box;
+}
+/* Same --solid logic as the case-study circles: a logo whose own art is
+   a filled solid-color square (or Nova's ring, already a circle) loses
+   the white padding and fills the circle edge-to-edge via object-fit:cover
+   instead of floating inside a white disc. */
+.testimonial-logo-wrap--solid {
+  background: transparent;
+  padding: 0;
 }
 .testimonial-logo {
   width: auto;
@@ -2538,6 +2589,13 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   max-width: 100%;
   max-height: 100%;
   object-fit: contain;
+}
+.testimonial-logo-wrap--solid .testimonial-logo {
+  width: 100%;
+  height: 100%;
+  max-width: none;
+  max-height: none;
+  object-fit: cover;
 }
 .testimonial-stars {
   color: #FFD700;
