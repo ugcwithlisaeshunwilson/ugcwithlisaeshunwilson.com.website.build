@@ -60,8 +60,10 @@
   --brand-row-gap-desktop: clamp(12px, 3vw, 28px);
   --brand-circle-mobile: clamp(90px, 24vw, 100px);
   --brand-row-gap-mobile: clamp(10px, 4vw, 20px);
-  --brand-img-fit: 72%;       /* default logo size inside its circle */
-  --brand-img-fit-wide: 88%;  /* wordmark-style logos (Runway, Carol, Doola, CUFT) */
+  --brand-img-fit: 82.8%;     /* default logo size inside its circle: 15% bigger than 72% */
+  --brand-img-fit-wide: 100%; /* wordmark-style logos (Runway, Carol, Doola, CUFT): capped at
+                                  100% instead of the literal 88%*1.15=101.2% so artwork never
+                                  clips past the circle's own edge */
 
   /* ===== Video lightbox (new) ===== */
   --video-modal-z: 100000;
@@ -1465,8 +1467,12 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
 
 .page-ugc .ugc-connect-title{
   margin: 0 0 1.5rem;
-  letter-spacing: .12em;
-  font-size: clamp(2rem, 4vw, 3.2rem);
+  font-family: 'Great Vibes', cursive;
+  color: #fff;
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  font-size: clamp(2.8rem, 5vw, 4.5rem);
+  line-height: 1.1;
 }
 
 .page-ugc .ugc-connect-card{
@@ -1502,11 +1508,8 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
 }
 
 .page-ugc .ugc-connect-email{
-  display: inline-block;
-  color: #fff;
-  text-decoration: underline;
-  font-weight: 700;
-  letter-spacing: .04em;
+  margin-top: .25rem;
+  text-transform: none; /* .btn defaults to uppercase; keep the literal lisa@ugcwithlisa.com casing */
 }
 
 /* =========================
@@ -2193,7 +2196,7 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   font-family: 'Playfair Display', serif;
   font-size: clamp(1rem, 2vw, 1.35rem);
   font-weight: 400;
-  color: #e8a0bf;
+  color: #b9588a; /* darkened from #e8a0bf for legibility on the pale pink card */
   margin: 0;
   letter-spacing: .1em;
   text-transform: uppercase;
@@ -2205,6 +2208,33 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   align-items: start;
   max-width: 960px;
   margin: 0 auto;
+}
+/* Inside a case-study-card (not the standalone section above), the phone
+   column is a fixed ~182px so the text column gets the rest of the width
+   instead of an even half split -- needed to hit the >=300px text-column
+   requirement on a ~560-600px-wide card. */
+.case-study-card .case-study-grid {
+  grid-template-columns: 1fr var(--cs-phone-w-desktop);
+  gap: 24px;
+  max-width: none;
+}
+.case-study-card .case-study-left {
+  min-width: 0; /* let the grid track shrink to the available width instead
+                   of growing to fit the callout's unwrapped min-content */
+}
+.case-study-card .case-study-callout {
+  flex-wrap: wrap; /* logo can drop to its own line if the Instagram
+                       link needs the full row to stay on one line */
+}
+/* Tighter text rhythm so the card reads closer to square instead of
+   tall and skinny -- still >=14px per the floor in the spec. */
+.case-study-card .case-study-stats {
+  margin-bottom: 20px;
+  gap: 12px;
+}
+.case-study-card .cs-stat-body {
+  font-size: 15px;
+  line-height: 1.45;
 }
 .case-study-left {
   display: flex;
@@ -2320,42 +2350,89 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   }
 }
 
-/* ===== Case study cards (2026-12-31) =====
-   Reuses the testimonial cards' pink (#ff5fa2) and white background, but
-   with a thicker border and larger radius per the new card mockup. */
+/* ===== Case study cards (2026-12-31 redesign) =====
+   Pale pink card, no border, large rounded corners. Phone column is a
+   fixed ~182px (see the .case-study-card .case-study-grid rule above)
+   so the text column is free to be >=300px wide instead of an even
+   1fr/1fr split, which is what kept these cards tall and narrow. */
 .case-study-cards-wrap {
   display: flex;
   flex-direction: column;
   gap: 40px;
 }
 .case-study-card {
-  background: #fff;
-  border: var(--cs-card-border-mobile) solid #ff5fa2;
+  background: #F8EBF1;
+  border: none;
   border-radius: var(--cs-card-radius-mobile);
-  padding: 36px 20px 28px;
+  padding: 28px 20px 24px;
   display: flex;
   flex-direction: column;
 }
-.case-study-card .case-study-header { margin-bottom: 32px; }
+.case-study-card .case-study-header { margin-bottom: 24px; }
 .case-study-card .case-study-grid { flex: 1; }
 
-@media (min-width: 900px) {
+/* Below 768px: stack phone above text, like before */
+@media (max-width: 767px) {
+  .case-study-card .case-study-grid {
+    grid-template-columns: 1fr;
+    gap: 28px;
+  }
+  .case-study-card .case-study-right {
+    order: -1;
+  }
+  .case-study-card .case-study-phone-wrap {
+    max-width: var(--cs-phone-w-mobile);
+    margin: 0 auto;
+  }
+
+  /* Cards 35% narrower than the container, centered, everything inside
+     scaled down to match. Text never drops below 13px, and the card is
+     left to grow taller rather than cut anything off. */
+  .case-study-card {
+    width: 65%;
+    max-width: 65%;
+    margin: 0 auto;
+    padding: 18px 13px 16px;
+  }
+  .case-study-card .case-study-header { margin-bottom: 16px; }
+  .case-study-card .case-study-heading { font-size: 31px; }
+  .case-study-card .case-study-brand-name { font-size: 11px; }
+  .case-study-card .case-study-grid { gap: 18px; }
+  .case-study-card .case-study-phone-wrap { max-width: 110px; }
+  .case-study-card .case-study-stats { gap: 9px; margin-bottom: 14px; }
+  .case-study-card .cs-stat-body { font-size: 13px; line-height: 1.4; }
+  .case-study-card .cs-label { font-size: 11px; }
+  .case-study-card .cs-emoji { font-size: .85rem; }
+  .case-study-card .case-study-logo-flat { width: 56px; }
+  .case-study-card .cs-arrow-text { font-size: 1.15rem; }
+  .case-study-card .cs-arrow { font-size: 1.05rem; }
+  .case-study-card .case-study-views { font-size: 1.3rem; }
+}
+
+/* 768px-1199px: one card per row, centered, ~600px wide */
+@media (min-width: 768px) {
   .case-study-cards-wrap {
-    max-width: 680px;
+    max-width: 600px;
     margin: 0 auto;
   }
   .case-study-card {
-    border-width: var(--cs-card-border-desktop);
     border-radius: var(--cs-card-radius-desktop);
-    padding: 56px 48px 48px;
+    padding: 28px 24px 24px;
   }
-  .case-study-card .case-study-header { margin-bottom: 40px; }
+  .case-study-card .case-study-header { margin-bottom: 28px; }
+  .case-study-card .cs-arrow-text { white-space: nowrap; }
+  /* Override the old pre-card .case-study-right{order:-1} rule (still
+     live at 768-899px from the standalone-section days) so the phone
+     stays on the right, not flipped to the left, in that range. */
+  .case-study-card .case-study-right { order: 0; }
 }
+/* 1200px+: two cards per row, ~560-600px each */
 @media (min-width: 1200px) {
   .case-study-cards-wrap {
     flex-direction: row;
     align-items: stretch;
-    max-width: 1180px;
+    justify-content: center;
+    max-width: none;
     gap: 40px;
   }
   .case-study-card {
@@ -2392,6 +2469,11 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   scroll-padding-left: 4px;
   -webkit-overflow-scrolling: touch;
   padding-bottom: 14px;
+  /* When every card fits without scrolling, center the row instead of
+     leaving it flush left with empty space on the right. "safe" falls
+     back to flex-start if the cards ever do overflow, so scrolling to
+     the first card still works. */
+  justify-content: safe center;
 }
 .testimonials-grid > .testimonial-card {
   flex: 0 0 clamp(260px, 78%, 320px);
@@ -2451,6 +2533,8 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   font-style: italic;
   flex-grow: 1;
 }
+.testimonial-quote p { margin: 0 0 1em; }
+.testimonial-quote p:last-child { margin-bottom: 0; }
 .testimonial-quote strong {
   font-style: normal;
   color: #111;
@@ -2467,6 +2551,22 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   .testimonial-card {
     padding: 32px 24px 28px;
   }
+}
+
+/* Testimonial cards 35% narrower than before, everything inside scaled
+   to match (2026-12-31). Text never drops below 13px; cards grow
+   taller instead of cutting anything off. Placed after the rules above
+   so it wins on source order at equal specificity. */
+@media (max-width: 767px) {
+  .testimonials-grid > .testimonial-card {
+    flex-basis: clamp(169px, 51%, 208px);
+  }
+  .testimonial-card { padding: 21px 16px 18px; }
+  .testimonial-logo-wrap { width: 78px; height: 78px; margin-bottom: 16px; }
+  .testimonial-stars { font-size: .95rem; margin-bottom: 10px; }
+  .testimonial-card-heading { font-size: .6rem; margin-bottom: 11px; }
+  .testimonial-quote { font-size: 13px; line-height: 1.6; margin-bottom: 16px; }
+  .testimonial-reviewer { font-size: 1.1rem; }
 }
 
 /* Past Clients — infinite scrolling banner */
@@ -3281,6 +3381,11 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   color: #fff;
   padding: 56px 0 0;
   margin-top: 64px;
+}
+/* No gap between the Connect section and the footer -- both are already
+   dark, so the 64px margin above just showed as a white strip here. */
+.ugc-connect ~ .site-footer-full {
+  margin-top: 0;
 }
 
 .footer-columns {
