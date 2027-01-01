@@ -3457,3 +3457,117 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   }
 }
 
+/* =====================================================
+   MOBILE ONLY (below 768px): shrink "Why work with me?",
+   "ugc photography", "meet the creator" and "a little more
+   about lisa" by roughly half. Nothing at 768px+ changes.
+   ===================================================== */
+@media (max-width: 767px){
+
+  /* ---- Why work with me (membership) ---- */
+  .page-ugc .membership{
+    min-height: 0;
+  }
+  .page-ugc .membership .membership-inner{
+    padding: 14px 16px;
+  }
+  .page-ugc .membership .membership-inner h2{
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+  .page-ugc .membership .membership-inner li,
+  .page-ugc .membership .membership-inner p{
+    font-size: 13px;
+    line-height: 1.2;
+    margin-bottom: 4px;
+    padding-left: 1.4em;
+    text-indent: -1.4em;
+  }
+  .page-ugc .membership .membership-inner li:last-of-type,
+  .page-ugc .membership .membership-inner p:last-of-type{
+    margin-bottom: 0;
+  }
+  .page-ugc .membership .membership-inner .btn{
+    margin-top: 12px;
+  }
+
+  /* ---- WORK WITH ME buttons, all four (smaller, >=12px text, >=44px tap) ---- */
+  .page-ugc .membership .membership-inner .btn,
+  .page-ugc .founder .founder-inner .btn,
+  .page-ugc section.ig.card .ig-head .btn{
+    font-size: 12px;
+    padding: 0 16px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  /* ---- meet the creator (founder) ---- */
+  .page-ugc .founder{
+    min-height: 0;
+  }
+  .page-ugc .founder-overlay{
+    /* a touch darker than the shared rule, for readability at the
+       smaller text size used here on mobile */
+    background: linear-gradient(0deg, rgba(0,0,0,.62), rgba(0,0,0,.38));
+  }
+  .page-ugc .founder .founder-inner{
+    padding: 14px 16px;
+  }
+  .page-ugc .founder .founder-inner h2{
+    font-size: 20px;
+    margin-bottom: 6px;
+  }
+  .page-ugc .founder .founder-inner p{
+    font-size: 13px;
+    line-height: 1.25;
+    margin-bottom: 7px;
+  }
+  .page-ugc .founder .founder-inner p:last-of-type{
+    margin-bottom: 0;
+  }
+  .page-ugc .founder .founder-inner .btn{
+    margin-top: 12px;
+  }
+
+  /* ---- ugc photography + a little more about lisa (shared) ---- */
+  .page-ugc section.ig.card .ig-head{
+    padding: 12px 16px 8px;
+  }
+  .page-ugc section.ig.card .ig-head h3{
+    font-size: 18px;
+  }
+  .page-ugc section.ig.card .ig-wrap{
+    padding: 6px 8px 14px;
+  }
+  .page-ugc section.ig.card .ig-track{
+    gap: 8px;
+    grid-auto-columns: 40%;
+  }
+  .page-ugc section.ig.card .ig-card{
+    height: 180px;
+    border-radius: 10px;
+  }
+  .page-ugc section.ig.card .ig-nav{
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 44px;
+    height: 44px;
+    background: transparent;
+    font-size: 16px;
+  }
+  .page-ugc section.ig.card .ig-nav::before{
+    content: '';
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    width: 28px;
+    height: 28px;
+    border-radius: 999px;
+    background: rgba(0,0,0,.55);
+    z-index: -1;
+  }
+}
+
