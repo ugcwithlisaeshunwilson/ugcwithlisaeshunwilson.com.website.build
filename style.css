@@ -44,6 +44,14 @@
   --cs-island-top: 6px;
   --cs-island-h: 9px;
 
+  /* ===== Case study cards (2026-12-31 new) =====
+     Border 16–20px / radius 48–56px on desktop, border 8–10px /
+     radius 28–32px on phone, per the card mockup. */
+  --cs-card-border-desktop: 18px;
+  --cs-card-radius-desktop: 52px;
+  --cs-card-border-mobile: 9px;
+  --cs-card-radius-mobile: 30px;
+
   /* ===== Brand grid (2026-12-31 new) =====
      Desktop/tablet rows of 4/5/4; the clamp() lets it shrink smoothly
      at tablet widths ("laptop layout, scaled to fit") instead of
@@ -2286,7 +2294,7 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   margin: 0;
   text-align: center;
 }
-@media (max-width: 700px) {
+@media (max-width: 899px) {
   .case-study-grid {
     grid-template-columns: 1fr;
     gap: 32px;
@@ -2297,6 +2305,50 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   .case-study-phone-wrap {
     max-width: var(--cs-phone-w-mobile); /* matches the intro video width */
     margin: 0 auto;
+  }
+}
+
+/* ===== Case study cards (2026-12-31) =====
+   Reuses the testimonial cards' pink (#ff5fa2) and white background, but
+   with a thicker border and larger radius per the new card mockup. */
+.case-study-cards-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+.case-study-card {
+  background: #fff;
+  border: var(--cs-card-border-mobile) solid #ff5fa2;
+  border-radius: var(--cs-card-radius-mobile);
+  padding: 36px 20px 28px;
+  display: flex;
+  flex-direction: column;
+}
+.case-study-card .case-study-header { margin-bottom: 32px; }
+.case-study-card .case-study-grid { flex: 1; }
+
+@media (min-width: 900px) {
+  .case-study-cards-wrap {
+    max-width: 680px;
+    margin: 0 auto;
+  }
+  .case-study-card {
+    border-width: var(--cs-card-border-desktop);
+    border-radius: var(--cs-card-radius-desktop);
+    padding: 56px 48px 48px;
+  }
+  .case-study-card .case-study-header { margin-bottom: 40px; }
+}
+@media (min-width: 1200px) {
+  .case-study-cards-wrap {
+    flex-direction: row;
+    align-items: stretch;
+    max-width: 1180px;
+    gap: 40px;
+  }
+  .case-study-card {
+    flex: 1 1 0;
+    min-width: 0;
   }
 }
 
