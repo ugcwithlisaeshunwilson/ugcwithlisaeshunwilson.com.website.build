@@ -196,7 +196,7 @@
     <!-- Right: Rates hero (Tester Package) -->
     <div class="ugc-hero-copy">
       <h1 class="ugc-hero-name">
-        <span class="ugc-name-first">Rates</span><br>
+        <span class="ugc-name-first">Rates</span><br class="rates-title-break">
         <span class="ugc-name-last">&amp; Packages</span>
       </h1>
 
@@ -204,12 +204,14 @@
       <aside class="rates-block rates-highlight hero-tester" aria-label="Package Label">
         <h4 class="rates-title">Q1 Special Package ✨</h4>
         <div class="tester">
-          <div class="tester-lines">
-            <div class="tester-line"><span>6 Videos</span></div>
-            <div class="tester-line"><span>1 concept: 3 hooks x 2 CTAs</span></div>
-            <div class="tester-line"><span class="tester-note">(Includes 3 months usage rights)</span></div>
+          <div class="tester-main">
+            <div class="tester-lines">
+              <div class="tester-line"><span>6 Videos</span></div>
+              <div class="tester-line"><span>1 concept: 3 hooks x 2 CTAs</span></div>
+            </div>
+            <div class="tester-price">$2,195</div>
           </div>
-          <div class="tester-price">$2,195</div>
+          <div class="tester-line tester-note-row"><span class="tester-note">(Includes 3 months usage rights)</span></div>
         </div>
         <p class="tester-availability">Available through March 31, 2027.</p>
 
@@ -337,7 +339,7 @@
         (organic vs paid, target platform, and timeline), I’ll recommend the best bundle.
       </p>
       <p class="rates-footnote">
-        Email: <a href="mailto:lisa@ugcwithlisa.com?subject=UGC%20Inquiry">lisa@ugcwithlisa.com</a>
+        Email: <a class="rates-contact-link" href="mailto:lisa@ugcwithlisa.com?subject=UGC%20Inquiry">lisa@ugcwithlisa.com</a>
       </p>
     </aside>
   </div>
@@ -388,6 +390,7 @@
     border-collapse: collapse;
     font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
     font-size: 21px;
+    font-variant-numeric: lining-nums;
   }
 
   .rates-table thead th{
@@ -444,21 +447,49 @@
     border: 1px solid rgba(255, 105, 180, 0.18);
   }
 
+  /* Special Package card: ~20% smaller than before (heading, price, lines,
+     quote text, buttons, padding and gaps), and narrower on desktop so the
+     deliverables and price sit close together instead of leaving a big
+     gap. Body text stays >=15px; the date line keeps its original size;
+     buttons stay >=44px tall. */
+  .hero-tester{
+    margin-top: 10px;
+    padding: 14px;
+  }
+  @media (min-width: 769px){
+    .hero-tester{ max-width: 400px; }
+  }
+
+  .hero-tester .rates-title{
+    font-size: 24px;
+    margin: 0 0 8px;
+    font-variant-numeric: lining-nums;
+  }
+
   .tester{
-    display: flex;
-    justify-content: space-between;
-    gap: 14px;
-    align-items: flex-start;
-    padding: 12px 14px;
+    display: block;
+    padding: 10px 11px;
     background: rgba(255, 255, 255, 0.55);
     border: 1px solid rgba(0,0,0,0.06);
     border-radius: 16px;
   }
 
+  .tester-main{
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 11px;
+  }
+
+  .tester-note-row{
+    width: 100%;
+    margin-top: 6px;
+  }
+
   .tester-line{
     font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
-    font-size: 21px;
-    padding: 4px 0;
+    font-size: 17px;
+    padding: 3px 0;
     color: #222;
     font-weight: 600;
   }
@@ -467,11 +498,12 @@
 
   .tester-price{
     font-family: "Playfair Display", serif;
-    font-size: 54px;
+    font-size: 43px;
     font-weight: 900;
     white-space: nowrap;
     color: #1a1a1a;
     padding-top: 2px;
+    font-variant-numeric: lining-nums;
   }
 
   .tester-availability{
@@ -479,6 +511,11 @@
     font-size: 14px;
     opacity: 0.75;
     margin: 10px 2px 0;
+  }
+
+  .hero-tester .rates-footnote{
+    margin: 10px 2px 0;
+    font-size: 16px;
   }
 
   .rates-footnote{
@@ -489,13 +526,43 @@
     color: rgba(0,0,0,0.70);
   }
 
+  .rates-contact-link{
+    color: #ff5fa2;
+    text-decoration: underline;
+  }
+  .rates-contact-link:hover{
+    color: #ff5fa2;
+    text-decoration: underline;
+  }
+
   /* Hero tester spacing/buttons (keeps it airy) */
-  .hero-tester{ margin-top: 12px; }
   .hero-cta-row{
     display: flex;
-    gap: 10px;
-    margin-top: 14px;
+    gap: 8px;
+    margin-top: 11px;
     flex-wrap: wrap;
+  }
+  .hero-tester .hero-cta-row .btn{
+    padding: 11px 22px;
+    font-size: 12px;
+    min-height: 44px;
+    box-sizing: border-box;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* Title: one line on desktop/tablet, two lines on phones */
+  .rates-title-break{ display: inline; }
+  @media (min-width: 768px){
+    .rates-title-break{ display: none; }
+  }
+
+  /* Line the intro video up with the card on desktop: align both
+     columns to the row's top, then nudge the video down past the
+     title so its top matches the card's top instead of the title's. */
+  @media (min-width: 769px){
+    .page-rates .ugc-hero-inner{ align-items: flex-start; }
+    .page-rates .ugc-hero-video{ margin-top: 98px; }
   }
 
 /* ===== Tighten spacing between hero and all-packages ===== */
