@@ -1507,6 +1507,7 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
 
 .page-ugc .ugc-connect-icons{
   display: flex;
+  flex-wrap: wrap;
   justify-content: center;
   gap: 1rem;
   margin: 1rem 0 1.25rem;
@@ -3716,7 +3717,7 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
     justify-content: center;
     align-items: center;
     gap: 10px;
-    padding: 14px 24px 2px;
+    padding: 14px 24px 12px;
   }
   .footer-social-mobile a {
     width: 32px;
