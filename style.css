@@ -2362,6 +2362,19 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   padding: 0;
   object-fit: cover;
 }
+
+/* Specode's logo is a square icon on its own solid dark-teal background.
+   Showing it at full "cover" size crops its sharp top-right corner, so
+   show the whole square smaller with "contain" instead, and fill the
+   circle with the logo's own background color so no square edge shows. */
+.case-study-logo-circle--specode {
+  background: #012e33;
+}
+.case-study-logo-circle--specode .case-study-logo-flat {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
+}
 .case-study-arrow-link {
   display: flex;
   align-items: center;
@@ -2851,20 +2864,33 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   height: 85%;
 }
 
-/* Logos whose own square background is a solid brand color (Rest, Specode,
+/* Logos whose own square background is a solid brand color (Rest,
    Runable, ONNO, Finvest): let that color fill the whole circle instead of
    sitting on white padding. The source image is a solid-color square, so
    object-fit:cover crops it to the inscribed circle with no gaps or edges. */
-.brand-circle.is-specode,
 .brand-circle.is-colorbg {
   background: none;
   border: none;
 }
-.brand-circle.is-specode img,
 .brand-circle.is-colorbg img {
   width: 100%;
   height: 100%;
   object-fit: cover;
+}
+
+/* Specode's logo shape sits inside a square canvas with generous padding,
+   so a corner of the shape itself (not just the canvas) reaches close to
+   the canvas edge. object-fit:cover at 100% crops that corner off, so show
+   the whole square smaller with "contain" instead, and fill the circle
+   with the logo's own background color so no square edge shows. */
+.brand-circle.is-specode {
+  background: #012e33;
+  border: none;
+}
+.brand-circle.is-specode img {
+  width: 78%;
+  height: 78%;
+  object-fit: contain;
 }
 
 .brand-name {
