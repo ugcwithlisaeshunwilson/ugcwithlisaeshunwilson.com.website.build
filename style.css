@@ -1825,6 +1825,19 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
    .page-ugc .ugc-hero-inner) instead of a transform, so no blank space
    is left behind in the layout. */
 
+/* rates.html only: intro video ~35% smaller on laptop (218px -> 142px)
+   and ~25% smaller on phones (170px -> 128px) than the homepage's, via
+   the same width variables so the grid column / centering shrink with
+   it and the package card rises with no leftover empty space. */
+body.page-rates {
+  --hero-video-w-mobile: 128px;
+}
+@media (min-width: 900px) {
+  body.page-rates {
+    --hero-video-w-desktop: 142px;
+  }
+}
+
 /* ==================== UGC VIDEO CAROUSEL: shrink by 30% ==================== */
 /* (UGC page only; affects both UGC video sections) */
 
