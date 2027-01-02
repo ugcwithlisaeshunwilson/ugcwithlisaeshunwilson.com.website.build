@@ -968,7 +968,7 @@
       <article class="ugc-slide" aria-label="Stencil Hook A video">
         <div class="ugc-type">Skit</div>
         <div class="ugc-phone">
-          <video class="ugc-video" data-src="videos/apps-tech/stencil-hooka.mp4" poster="videos/apps-tech/stencil-hooka.jpg" playsinline preload="none"></video>
+          <video class="ugc-video" data-src="videos/apps-tech/stencil-hooka.mp4" poster="videos/apps-tech/stencil-hooka-v2.jpg" playsinline preload="none"></video>
         </div>
         <div class="ugc-pill">Stencil</div>
       </article>
@@ -1204,7 +1204,7 @@
       <article class="ugc-slide" aria-label="Stone & Spear anti-aging serum video">
         <div class="ugc-type">Broll</div>
         <div class="ugc-phone">
-          <video class="ugc-video" data-src="videos/beauty-lifestyle/stoneandspear-antiagingserum.mp4" poster="videos/beauty-lifestyle/stoneandspear-antiagingserum.jpg" playsinline preload="none"></video>
+          <video class="ugc-video" data-src="videos/beauty-lifestyle/stoneandspear-antiagingserum.mp4" poster="videos/beauty-lifestyle/stoneandspear-antiagingserum-v2.jpg" playsinline preload="none"></video>
         </div>
         <div class="ugc-pill">Stone &amp; Spear</div>
       </article>
@@ -1326,17 +1326,18 @@
   <div class="founder-overlay"></div>
   <div class="founder-inner container">
     <h2>meet the creator</h2>
-      <p>Go-to <strong>party-planner</strong> for my girls</p>
-      <p><strong>Finance oracle for the fam</strong> | Let's talk Roth IRA, crypto & more</p>
-      <p>Living and working in <strong>Berkeley</strong></p>
-      <p><strong>Science Creator</strong> | PhD in Molecular Biology from UC Berkeley</p>
-      <p><strong>Yoga Creator</strong> | Yoga Alliance Certified | 1,000-hour</p>
-      <p><strong>Big Sister Creator</strong> | Oldest of 6 siblings | Extra UGC Models!</p>
-      <p>Triathlete, Skier, Climber, & Backcountry Hiker</p>
-      <p><strong>Globetrotter</strong> | I visit family in Norway and Czechia annually</p>
-      <p><strong>Kombucha</strong> & <strong>Smoothie</strong> Lover</p>
-      <p>lisa@ugcwithlisa.com</p>
-    <a class="btn btn-pill btn-outline" href="mailto:lisa@ugcwithlisa.com?subject=UGC%20Inquiry">WORK WITH ME</a>
+      <p><strong>Biochemist</strong> · PhD in Molecular Biology from UC Berkeley</p>
+      <p><strong>Genoma Founder</strong> · Biotech nonprofit using AI to pioneer new therapies</p>
+      <p><strong>Aethera Co-Founder</strong> · Global yoga retreats in Bali, California &amp; beyond</p>
+      <p><strong>Yoga Teacher</strong> · RYT 500 · 1,000 hours of training · Creator of the Rise app</p>
+      <p><strong>Finance Girlie for the Fam</strong> · Roth IRA, stocks &amp; investing</p>
+      <p><strong>Big Sister Energy</strong> · Oldest of 6 siblings</p>
+      <p><strong>Triathlete</strong> · Skier, climber &amp; backcountry hiker</p>
+      <p><strong>Vegan &amp; Living with Celiac</strong> · Kombucha &amp; smoothie lover</p>
+    <div class="founder-ctas">
+      <a class="btn btn-pill btn-light" href="mailto:lisa@ugcwithlisa.com?subject=UGC%20Collaboration%20Inquiry">WORK WITH ME</a>
+      <a class="btn btn-pill btn-outline" href="https://lisaeshunwilson.com" target="_blank" rel="noopener">LEARN MORE</a>
+    </div>
   </div>
 </section>
 
@@ -1640,8 +1641,9 @@
     var dataSrc = video.getAttribute('data-src');
     if (!dataSrc) return;
 
-    // Derive cover path and inject it immediately so the card looks full on load
-    var coverSrc = dataSrc.replace(/\.[^.]+$/, '.jpg');
+    // Use the explicit poster attribute when set; otherwise derive the cover
+    // path from the video filename so the card looks full on load.
+    var coverSrc = video.getAttribute('poster') || dataSrc.replace(/\.[^.]+$/, '.jpg');
     video.poster = coverSrc;
     var img = document.createElement('img');
     img.className = 'ugc-cover';

@@ -780,6 +780,24 @@ html, body { overflow-x: hidden; }
   color:#000;
 }
 
+/* Solid white "WORK WITH ME" button next to the outlined "LEARN MORE" */
+.founder .btn-light{
+  background:#fff;
+  color:#111;
+  border:1.5px solid #fff;
+}
+.founder .btn-light:hover{
+  background:transparent;
+  color:#fff;
+}
+
+.founder-ctas{
+  display:flex;
+  flex-wrap:wrap;
+  gap:14px;
+  margin-top:18px;
+}
+
 /* Mobile */
 @media (max-width: 600px){
   .membership, .founder{ min-height: 360px; }
@@ -3895,6 +3913,12 @@ body[data-ms-member="true"] .mcard.locked .lock { display: none; }
   }
   .page-ugc .founder .founder-inner .btn{
     margin-top: 12px;
+  }
+  .page-ugc .founder .founder-inner .founder-ctas{
+    margin-top: 6px;
+  }
+  .page-ugc .founder .founder-inner .founder-ctas .btn{
+    margin-top: 0;
   }
 
   /* ---- ugc photography + a little more about lisa (shared) ---- */
