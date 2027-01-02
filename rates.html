@@ -486,6 +486,23 @@
     margin-top: 6px;
   }
 
+  /* Phone layout: "6 Videos" lines up with the price on row 1, the
+     concept line gets its own full-width row 2, so both it and the
+     usage-rights row below fit on one line at 360-390px. */
+  @media (max-width: 767px){
+    .tester-main{
+      display: grid;
+      grid-template-columns: 1fr auto;
+      grid-template-areas: "videos price" "concept concept";
+      column-gap: 11px;
+      row-gap: 6px;
+    }
+    .tester-lines{ display: contents; }
+    .tester-lines .tester-line:first-child{ grid-area: videos; align-self: center; }
+    .tester-lines .tester-line:last-child{ grid-area: concept; }
+    .tester-price{ grid-area: price; align-self: center; }
+  }
+
   .tester-line{
     font-family: "Inter", system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
     font-size: 17px;
